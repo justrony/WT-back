@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('p4_14m_mtg', function (Blueprint $table) {
+        Schema::create('p4_14m_gdt', function (Blueprint $table) {
             $table->id();
             $table->string('valor');
             $table->timestamps();
@@ -23,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('p4_14m_mtg');
+        Schema::dropIfExists('p4_14m_gdt');
     }
 };
