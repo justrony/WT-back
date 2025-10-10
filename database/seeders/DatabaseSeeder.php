@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
@@ -16,13 +17,32 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::firstOrCreate(
-            ['email' => 'test@example.com'],
-            [
-                'name' => 'Test User',
-                'password' => Hash::make('password'),
-                'email_verified_at' => now(),
+        DB::table('cliente')->insert([
+                ['nome' => 'SUZLON'],
+                ['nome' => 'GE'],
+                ['nome' => 'ENERGIMP'],
+                ['nome' => 'ESSENTIA ENERGIA'],
+                ['nome' => 'NORDEX ACCIONA'],
+                ['nome' => 'SANY'],
+                ['nome' => 'ALSTOM'],
+                ['nome' => 'SIEMENS GAMESA'],
+                ['nome' => 'VESTAS'],
             ]
         );
+        DB::table('')->insert([
+            ['valor' => '80.00'],
+            ['valor' => '84.00'],
+            ['valor' => '85.00'],
+            ['valor' => '90.00'],
+            ['valor' => '100.00'],
+            ['valor' => '110.00'],
+            ['valor' => '120.00'],
+            ['valor' => '125.00'],
+            ['valor' => '126.00'],
+            ['valor' => '140.00'],
+        ]);
+        DB::table('')->insert([
+
+        ]);
     }
 }
