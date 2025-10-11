@@ -24,9 +24,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         return Inertia::render('EquipamentoConfig');
     })->name('equipamento-config');
 
-    // Route::get('ChatBot', function () {
-    //     return Inertia::render('ChatBot');
-    // })->name('chat-bot');
+    Route::get('ChatBot', function () {
+        return Inertia::render('ChatBot');
+    })->name('chat-bot');
 });
 
 require __DIR__.'/settings.php';

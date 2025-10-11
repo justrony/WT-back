@@ -6,7 +6,7 @@ import { Head } from '@inertiajs/react';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
-        title: 'Dashboardsadd',
+        title: 'Dashboard',
         href: dashboard().url,
     },
 ];
