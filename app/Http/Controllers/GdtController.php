@@ -47,7 +47,7 @@ class GdtController extends Controller
                     DB::commit();
 
                 return Redirect::route('#')
-                    ->with('success', 'Guindaste deletado com sucesso!');
+                    ->with('success', 'Guindaste deletado com sucesso');
             }catch (\Exception $e){
                 DB::rollBack();
                 Log::error('Erro ao deletar o guindaste: ' . $e->getMessage());
