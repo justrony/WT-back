@@ -29,5 +29,20 @@ Route::middleware(['auth', 'verified'])->group(function () {
     })->name('chat-bot');
 });
 
+Route::middleware(['auth'])
+    ->prefix('guindastes')
+    ->name('guindastes.')
+    ->controller(GdtController::class)
+    ->group(function () {
+
+        Route::get('/', 'index')->name('index');
+        Route::get('/criar', 'create')->name('create');
+        Route::post('/', 'store')->name('store');
+        Route::get('/{guindaste}/editar', 'edit')->name('edit');
+        Route::put('/{guindaste}', 'update')->name('update');
+        Route::delete('/{guindaste}', 'destroy')->name('destroy');
+
+    });
+
 require __DIR__.'/settings.php';
 require __DIR__.'/auth.php';
