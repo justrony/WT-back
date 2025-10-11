@@ -1,4 +1,5 @@
 import AuthenticatedSessionController from '@/actions/App/Http/Controllers/Auth/AuthenticatedSessionController';
+import AppLogoIcon from '@/components/app-logo-icon';
 import InputError from '@/components/input-error';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
@@ -23,6 +24,9 @@ export default function Login({ status, canResetPassword }: LoginProps) {
             description="Entre com seu email e sua senha abaixo para logar"
         >
             <Head title="Login" />
+            <div className="flex justify-center mb-4">
+                {/* <AppLogoIcon width={40} height={40} /> */}
+            </div>
             <Form
                 {...AuthenticatedSessionController.store.form()}
                 resetOnSuccess={['password']}

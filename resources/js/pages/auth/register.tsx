@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AuthLayout from '@/layouts/auth-layout';
+import AppLogoIcon from '@/components/app-logo-icon';
 
 export default function Register() {
     return (
@@ -17,6 +18,9 @@ export default function Register() {
             description="Enter your details below to create your account"
         >
             <Head title="Register" />
+            <div className="flex justify-center mb-4">
+                {/* <AppLogoIcon width={40} height={40} /> */}
+            </div>
             <Form
                 {...RegisteredUserController.store.form()}
                 resetOnSuccess={['password', 'password_confirmation']}
