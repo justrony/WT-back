@@ -22,35 +22,36 @@ class GdtRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'cliente_id'                   => 'nullable|numeric|min:0',
-            'operacao_id'                  => 'nullable|numeric|min:0',
-            'equipamento_id'               => 'nullable|numeric|min:0',
-            'configuracao_id'              => 'nullable|numeric|min:0',
-            'altura_torre_id'              => 'nullable|numeric|min:0',
-            'comprimento_lanca_id'         => 'nullable|numeric|min:0',
-            'comprimento_luffing_jib_id'   => 'nullable|numeric|min:0',
-            'contrapeso_id'                => 'nullable|numeric|min:0',
-            'contrapeso_ballast_id'        => 'nullable|numeric|min:0',
-            'cs_12m_atv_id'                => 'nullable|numeric|min:0',
-            'cs_14m_atv_id'                => 'nullable|numeric|min:0',
-            'p4_12m_atv_id'                => 'nullable|numeric|min:0',
-            'p4_14m_atv_id'                => 'nullable|numeric|min:0',
-            'p4_12m_dolly_atv_id'          => 'nullable|numeric|min:0',
-            'equipamento_auxiliar_atv_id'  => 'nullable|numeric|min:0',
-            'cs_12m_gdt_id'                => 'nullable|numeric|min:0',
-            'cs_14m_gdt_id'                => 'nullable|numeric|min:0',
-            'p4_12m_gdt_id'                => 'nullable|numeric|min:0',
-            'p4_14m_gdt_id'                => 'nullable|numeric|min:0',
-            'equipamento_auxiliar_mtg_id'  => 'nullable|numeric|min:0',
-            'cs_12m_mtg_id'                => 'nullable|numeric|min:0',
+            'cliente'                      => 'nullable|string|max:255',
+            'operacao'                     => 'nullable|string|max:255',
+            'equipamento'                  => 'nullable|string|max:255',
+            'configuracao'                 => 'nullable|string|max:255',
+            'altura_torre'                 => 'nullable|string|max:255',
+            'comprimento_lanca'            => 'nullable|string|max:255',
+            'comprimento_luffing_jib'      => 'nullable|string|max:255',
+            'contrapeso'                   => 'nullable|string|max:255',
+            'contrapeso_ballast'           => 'nullable|string|max:255',
+            'cs_12m_atv'                   => 'nullable|string|max:255',
+            'cs_14m_atv'                   => 'nullable|string|max:255',
+            'p4_12m_atv'                   => 'nullable|string|max:255',
+            'p4_14m_atv'                   => 'nullable|string|max:255',
+            'p4_12m_dolly_atv'             => 'nullable|string|max:255',
+            'p4_12m_dolly_gdt'             => 'nullable|string|max:255',
+            'equipamento_auxiliar_atv'     => 'nullable|string|max:255',
+            'cs_12m_gdt'                   => 'nullable|string|max:255',
+            'cs_14m_gdt'                   => 'nullable|string|max:255',
+            'p4_12m_gdt'                   => 'nullable|string|max:255',
+            'p4_14m_gdt'                   => 'nullable|string|max:255',
+            'equipamento_auxiliar_mtg'     => 'nullable|string|max:255',
+            'cs_12m_mtg'                   => 'nullable|string|max:255',
         ];
     }
 
     public function messages(): array
     {
         return [
-            '*.numeric' => 'O campo :attribute deve ser um número válido.',
-            '*.min'     => 'O valor para o campo :attribute não pode ser negativo.',
+            '*.string' => 'O campo :attribute deve ser um texto válido.',
+            '*.max'    => 'O campo :attribute não pode exceder o tamanho máximo.',
         ];
     }
 }

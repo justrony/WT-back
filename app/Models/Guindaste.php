@@ -24,8 +24,9 @@ class Guindaste extends Model
         'equipamento_auxiliar_atv',
         'cs_12m_gdt',
         'cs_14m_gdt',
-        'p4_12m_gdt',
-        'p4_14m_gdt',
+    'p4_12m_gdt',
+    'p4_14m_gdt',
+    'p4_12m_dolly_gdt',
         'equipamento_auxiliar_mtg',
         'cs_12m_mtg',
         ];

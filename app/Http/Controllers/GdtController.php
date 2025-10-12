@@ -20,7 +20,7 @@ class GdtController extends Controller
 
                 DB::commit();
 
-                return Redirect::route('#')
+                return Redirect::route('wind-config')
                     ->with('success', 'Guindaste cadastrado com sucesso!');
 
             } catch (\Exception $e) {

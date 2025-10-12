@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use App\Http\Controllers\GdtController;
+use App\Models\Guindaste;
 
 Route::get('/', function () {
     if (auth()->check()) {
@@ -10,14 +12,17 @@ Route::get('/', function () {
     return redirect()->route('login');
 })->name('home');
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth'])->group(function () {
 
     Route::get('dashboard', function () {
         return Inertia::render('dashboard');
     })->name('dashboard');
 
     Route::get('WindConfig', function () {
-        return Inertia::render('WindConfig');
+        $guindastes = Guindaste::orderBy('id', 'desc')->get();
+        return Inertia::render('WindConfig', [
+            'guindastes' => $guindastes,
+        ]);
     })->name('wind-config');
 
     Route::get('EquipamentoConfig', function () {
@@ -27,6 +32,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('ChatBot', function () {
         return Inertia::render('ChatBot');
     })->name('chat-bot');
+
+    Route::get('/cadastro-guin', function () {
+    return Inertia::render('CadastroGuin');
+    })->name('cadastro.guin');
 });
 
 Route::middleware(['auth'])
@@ -36,6 +45,10 @@ Route::middleware(['auth'])
     ->group(function () {
 
         Route::get('/', 'index')->name('index');
+        // rota adicional para compatibilidade com link antigo
+        Route::get('/cadastro', function () {
+            return Inertia::render('CadastroGuin');
+        })->name('cadastro');
         Route::get('/criar', 'create')->name('create');
         Route::post('/', 'store')->name('store');
         Route::get('/{guindaste}/editar', 'edit')->name('edit');
