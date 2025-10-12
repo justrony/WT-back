@@ -1,4 +1,3 @@
-import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
 import AppLayout from '@/layouts/app-layout';
 import { dashboard } from '@/routes';
 import { type BreadcrumbItem } from '@/types';
@@ -11,10 +10,12 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
 ];
 
+type DashboardProps = { equipamentos_count?: number; wind_count?: number };
+
 export default function Dashboard() {
-    const { props } = usePage();
-    const equipamentosCount = (props as any).equipamentos_count ?? 0;
-    const windCount = (props as any).wind_count ?? 0;
+    const { props } = usePage<DashboardProps>();
+    const equipamentosCount = props.equipamentos_count ?? 0;
+    const windCount = props.wind_count ?? 0;
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
