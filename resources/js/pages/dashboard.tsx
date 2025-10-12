@@ -31,7 +31,7 @@ export default function Dashboard() {
                     </div>
 
                     <div className="rounded-xl border border-sidebar-border/70 p-4">
-                        <h3 className="text-lg font-semibold">Status</h3>
+                        <h3 className="text-lg font-semibold">Tecnologias</h3>
                         <ul className="mt-2 space-y-2 text-sm text-muted-foreground">
                             <li>Frontend: React + Inertia + Vite</li>
                             <li>Backend: Laravel + Inertia</li>
