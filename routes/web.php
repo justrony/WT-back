@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use App\Http\Controllers\GdtController;
 use App\Models\Guindaste;
+use App\Models\Equipamento;
+use App\Http\Controllers\EquipamentoController;
 
 Route::get('/', function () {
     if (auth()->check()) {
@@ -26,8 +28,25 @@ Route::middleware(['auth'])->group(function () {
     })->name('wind-config');
 
     Route::get('EquipamentoConfig', function () {
-        return Inertia::render('EquipamentoConfig');
+        $equipamentos = Equipamento::orderBy('id', 'desc')->get();
+        return Inertia::render('EquipamentoConfig', [
+            'equipamentos' => $equipamentos,
+        ]);
     })->name('equipamento-config');
+
+    // Equipamentos resource routes
+    Route::middleware(['auth'])
+        ->prefix('equipamentos')
+        ->name('equipamentos.')
+        ->controller(EquipamentoController::class)
+        ->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/criar', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+            Route::get('/{equipamento}/editar', 'edit')->name('edit');
+            Route::put('/{equipamento}', 'update')->name('update');
+            Route::delete('/{equipamento}', 'destroy')->name('destroy');
+        });
 
     Route::get('ChatBot', function () {
         return Inertia::render('ChatBot');

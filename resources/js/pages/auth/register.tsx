@@ -48,7 +48,7 @@ export default function Register() {
                                 />
                             </div>
 
-                            <div className="grid gap-2">
+                                <div className="grid gap-2">
                                 <Label htmlFor="email">Email</Label>
                                 <Input
                                     id="email"
@@ -57,12 +57,12 @@ export default function Register() {
                                     tabIndex={2}
                                     autoComplete="email"
                                     name="email"
-                                    placeholder="email@example.com"
+                                    placeholder="email@exemplo.com"
                                 />
                                 <InputError message={errors.email} />
                             </div>
 
-                            <div className="grid gap-2">
+                                <div className="grid gap-2">
                                 <Label htmlFor="password">Senha</Label>
                                 <Input
                                     id="password"

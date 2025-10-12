@@ -22,7 +22,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
             title="Entre com sua conta"
             description="Entre com seu email e sua senha abaixo para logar"
         >
-            <Head title="Login" />
+            <Head title="Entrar" />
             <Form
                 {...AuthenticatedSessionController.store.form()}
                 resetOnSuccess={['password']}
@@ -49,15 +49,15 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                             <div className="grid gap-2">
                                 <div className="flex items-center">
                                     <Label htmlFor="password">Senha</Label>
-                                    {canResetPassword && (
+                                    {/* {canResetPassword && (
                                         <TextLink
                                             href={request()}
                                             className="ml-auto text-sm"
                                             tabIndex={5}
                                         >
-                                            Esqueceu a Senha?
+                                            Esqueceu a senha?
                                         </TextLink>
-                                    )}
+                                    )} */}
                                 </div>
                                 <Input
                                     id="password"
@@ -77,7 +77,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                                     name="remember"
                                     tabIndex={3}
                                 />
-                                <Label htmlFor="remember">Lembre de mim</Label>
+                                <Label htmlFor="remember">Lembrar de mim</Label>
                             </div>
 
                             <Button
@@ -90,7 +90,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                                 {processing && (
                                     <LoaderCircle className="h-4 w-4 animate-spin" />
                                 )}
-                                Login
+                                Entrar
                             </Button>
                         </div>
 
