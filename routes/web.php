@@ -17,7 +17,12 @@ Route::get('/', function () {
 Route::middleware(['auth'])->group(function () {
 
     Route::get('dashboard', function () {
-        return Inertia::render('dashboard');
+        $equipamentosCount = Equipamento::count();
+        $windCount = Guindaste::count();
+        return Inertia::render('dashboard', [
+            'equipamentos_count' => $equipamentosCount,
+            'wind_count' => $windCount,
+        ]);
     })->name('dashboard');
 
     Route::get('WindConfig', function () {

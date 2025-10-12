@@ -34,12 +34,12 @@ export default function DeleteUser() {
                 </div>
 
                 <Dialog>
-                    <DialogTrigger asChild>
+                        <DialogTrigger asChild>
                         <Button
                             variant="destructive"
                             data-test="delete-user-button"
                         >
-                            Delete account
+                            Excluir conta
                         </Button>
                     </DialogTrigger>
                     <DialogContent>
