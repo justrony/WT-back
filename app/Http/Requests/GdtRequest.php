@@ -44,6 +44,7 @@ class GdtRequest extends FormRequest
             'p4_14m_gdt'                   => 'nullable|string|max:255',
             'equipamento_auxiliar_mtg'     => 'nullable|string|max:255',
             'cs_12m_mtg'                   => 'nullable|string|max:255',
+            'observacoes'                  => 'nullable|string|max:1000',
         ];
     }
 

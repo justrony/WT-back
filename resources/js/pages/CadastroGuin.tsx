@@ -163,6 +163,17 @@ export default function CadastroGuin() {
                                             <Input id="cs_12m_mtg" name="cs_12m_mtg" type="text" placeholder="" />
                                             <InputError message={errors.cs_12m_mtg} />
                                         </div>
+
+                                        <div className="md:col-span-2 grid gap-2">
+                                            <Label htmlFor="observacoes">Observações</Label>
+                                            <textarea
+                                                id="observacoes"
+                                                name="observacoes"
+                                                className="min-h-[100px] rounded-md border px-3 py-2 text-sm"
+                                                placeholder="Observações sobre o guindaste"
+                                            />
+                                            <InputError message={errors.observacoes} />
+                                        </div>
                                     </div>
 
                                     <div className="flex justify-end">

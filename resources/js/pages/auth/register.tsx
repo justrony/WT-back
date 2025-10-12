@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AuthLayout from '@/layouts/auth-layout';
-import AppLogoIcon from '@/components/app-logo-icon';
+// AppLogoIcon unused in markup; keep import commented out for later use if needed
 
 export default function Register() {
     return (

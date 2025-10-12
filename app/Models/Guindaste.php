@@ -29,5 +29,6 @@ class Guindaste extends Model
     'p4_12m_dolly_gdt',
         'equipamento_auxiliar_mtg',
         'cs_12m_mtg',
-        ];
+        'observacoes',
+    ];
 }

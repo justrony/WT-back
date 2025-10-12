@@ -15,30 +15,9 @@ import {
 import { dashboard } from '@/routes';
 import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/react';
-import { BookOpen, Folder, LayoutGrid } from 'lucide-react';
+import { LayoutGrid } from 'lucide-react';
 
-const WindIcon = React.forwardRef<SVGSVGElement, React.SVGProps<SVGSVGElement>>(function WindIcon(props, ref) {
-    return (
-        <svg
-            ref={ref}
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="lucide lucide-wind-icon lucide-wind"
-            {...props}
-        >
-            <path d="M12.8 19.6A2 2 0 1 0 14 16H2"/>
-            <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/>
-            <path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>
-        </svg>
-    );
-});
+// Custom icons intentionally omitted if not used; keep TangentIcon and ChatBot defined below
 
 const TangentIcon = React.forwardRef<SVGSVGElement, React.SVGProps<SVGSVGElement>>(function TangentIcon(props, ref) {
     return (

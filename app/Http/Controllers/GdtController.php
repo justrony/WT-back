@@ -38,17 +38,17 @@ class GdtController extends Controller
             return inertia('#');
         }
 
-        public function destroy(GdtRequest $guindaste){
+        public function destroy(Guindaste $guindaste)
+        {
             DB::beginTransaction();
             try {
+                $guindaste->delete();
 
-                    $guindaste->delete();
+                DB::commit();
 
-                    DB::commit();
-
-                return Redirect::route('#')
+                return Redirect::route('wind-config')
                     ->with('success', 'Guindaste deletado com sucesso!');
-            }catch (\Exception $e){
+            } catch (\Exception $e) {
                 DB::rollBack();
                 Log::error('Erro ao deletar o guindaste: ' . $e->getMessage());
                 return Redirect::back()

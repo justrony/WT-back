@@ -1,10 +1,12 @@
-import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
+// PlaceholderPattern removed (unused)
 import AppLayout from '@/layouts/app-layout';
 import { dashboard } from '@/routes';
 // import { cadastroGuin } from '@/routes';
 import { type BreadcrumbItem, type SharedData } from '@/types';
 import { Head, usePage } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
+import { Link, router } from '@inertiajs/react';
+import guindastesRoutes from '@/routes/guindastes';
 
 const breadcrumbs: BreadcrumbItem[] = [
 	{
@@ -15,7 +17,34 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 export default function WindConfig() {
 	const { props } = usePage<SharedData>();
-	const guindastes = (props.guindastes ?? []) as Array<any>;
+	type Guindaste = {
+		id: number;
+		cliente?: string | null;
+		altura_torre?: string | null;
+		operacao?: string | null;
+		equipamento?: string | null;
+		configuracao?: string | null;
+		comprimento_lanca?: string | null;
+		comprimento_luffing_jib?: string | null;
+		contrapeso?: string | null;
+		contrapeso_ballast?: string | null;
+		cs_12m_atv?: string | null;
+		cs_14m_atv?: string | null;
+		p4_12m_atv?: string | null;
+		p4_14m_atv?: string | null;
+		p4_12m_dolly_atv?: string | null;
+		equipamento_auxiliar_atv?: string | null;
+		cs_12m_gdt?: string | null;
+		cs_14m_gdt?: string | null;
+		p4_12m_gdt?: string | null;
+		p4_14m_gdt?: string | null;
+		p4_12m_dolly_gdt?: string | null;
+		equipamento_auxiliar_mtg?: string | null;
+		cs_12m_mtg?: string | null;
+		observacoes?: string | null;
+	};
+
+	const guindastes = (props.guindastes ?? []) as Guindaste[];
 
 	function cadastroGuin() {
 		return { url: '/cadastro-guin' };
@@ -42,31 +71,33 @@ export default function WindConfig() {
 										<th className="px-3 py-2">Compr. Luffing Jib</th>
 										<th className="px-3 py-2">Contrapeso</th>
 										<th className="px-3 py-2">Contrapeso Ballast</th>
+										<th className="px-3 py-2">CS 12m GDT</th>
+										<th className="px-3 py-2">CS 14m GDT</th>
+										<th className="px-3 py-2">P4 12m GDT</th>
+										<th className="px-3 py-2">P4 14m GDT</th>
+										<th className="px-3 py-2">P4 12m Dolly GDT</th>
+										<th className="px-3 py-2">Equip. Aux ATV</th>
 										<th className="px-3 py-2">CS 12m ATV</th>
 										<th className="px-3 py-2">CS 14m ATV</th>
 										<th className="px-3 py-2">P4 12m ATV</th>
 										<th className="px-3 py-2">P4 14m ATV</th>
 										<th className="px-3 py-2">P4 12m Dolly ATV</th>
-										<th className="px-3 py-2">Equip. Aux ATV</th>
-										<th className="px-3 py-2">CS 12m GDT</th>
-										<th className="px-3 py-2">CS 14m GDT</th>
-										<th className="px-3 py-2">P4 12m GDT</th>
-										<th className="px-3 py-2">P4 14m GDT</th>
 										<th className="px-3 py-2">Equip. Aux MTG</th>
 										<th className="px-3 py-2">CS 12m MTG</th>
+										<th className="px-3 py-2">Observações</th>
 										<th className="px-3 py-2">Ações</th>
 									</tr>
 								</thead>
 								<tbody>
 									{guindastes.length === 0 && (
 										<tr>
-											<td colSpan={4} className="px-3 py-6 text-center text-sm text-muted-foreground">
+												<td colSpan={25} className="px-3 py-6 text-center text-sm text-muted-foreground">
 												Nenhum guindaste cadastrado.
 											</td>
 										</tr>
 									)}
 
-									{guindastes.map((g: any) => (
+									{guindastes.map((g: Guindaste) => (
 										<tr key={g.id} className="odd:bg-muted/50">
 											<td className="px-3 py-2">{g.id}</td>
 											<td className="px-3 py-2">{g.cliente ?? '—'}</td>
@@ -78,19 +109,31 @@ export default function WindConfig() {
 											<td className="px-3 py-2">{g.comprimento_luffing_jib ?? '—'}</td>
 											<td className="px-3 py-2">{g.contrapeso ?? '—'}</td>
 											<td className="px-3 py-2">{g.contrapeso_ballast ?? '—'}</td>
+											<td className="px-3 py-2">{g.cs_12m_gdt ?? '—'}</td>
+											<td className="px-3 py-2">{g.cs_14m_gdt ?? '—'}</td>
+											<td className="px-3 py-2">{g.p4_12m_gdt ?? '—'}</td>
+											<td className="px-3 py-2">{g.p4_14m_gdt ?? '—'}</td>
+											<td className="px-3 py-2">{g.p4_12m_dolly_gdt ?? '—'}</td>
+											<td className="px-3 py-2">{g.equipamento_auxiliar_atv ?? '—'}</td>
 											<td className="px-3 py-2">{g.cs_12m_atv ?? '—'}</td>
 											<td className="px-3 py-2">{g.cs_14m_atv ?? '—'}</td>
 											<td className="px-3 py-2">{g.p4_12m_atv ?? '—'}</td>
 											<td className="px-3 py-2">{g.p4_14m_atv ?? '—'}</td>
 											<td className="px-3 py-2">{g.p4_12m_dolly_atv ?? '—'}</td>
-											<td className="px-3 py-2">{g.equipamento_auxiliar_atv ?? '—'}</td>
-											<td className="px-3 py-2">{g.cs_12m_gdt ?? '—'}</td>
-											<td className="px-3 py-2">{g.cs_14m_gdt ?? '—'}</td>
-											<td className="px-3 py-2">{g.p4_12m_gdt ?? '—'}</td>
-											<td className="px-3 py-2">{g.p4_14m_gdt ?? '—'}</td>
 											<td className="px-3 py-2">{g.equipamento_auxiliar_mtg ?? '—'}</td>
 											<td className="px-3 py-2">{g.cs_12m_mtg ?? '—'}</td>
-											<td className="px-3 py-2">—</td>
+											<td className="px-3 py-2">{g.observacoes ?? '—'}</td>
+											<td className="px-3 py-2">
+												<div className="flex gap-2">
+													<Link href={guindastesRoutes.edit(g.id).url} className="text-blue-600">Editar</Link>
+													<Button variant="destructive" size="sm" onClick={() => {
+														if (!confirm('Tem certeza que deseja deletar este guindaste?')) return;
+														router.delete(guindastesRoutes.destroy(g.id).url);
+													}}>
+														Deletar
+													</Button>
+												</div>
+											</td>
 										</tr>
 									))}
 								</tbody>
